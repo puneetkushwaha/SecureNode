@@ -33,19 +33,35 @@ body {
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.35s ease-in, color 0.35s ease-in;
 }
 
 .site-header {
-  background-color: rgba(235, 236, 231, 0.86);
+  background-color: transparent;
   color: var(--text-dark);
-  border-bottom: 1px solid rgba(0, 54, 75, 0.08);
-  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+  border-bottom: 1px solid transparent;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.site-header.header-scrolled {
+  background-color: rgba(235, 236, 231, 0.96);
+  border-bottom-color: rgba(0, 54, 75, 0.08);
+}
+
+.site-header.header-hidden {
+  transform: translateY(-110px);
 }
 
 body.dark .site-header {
-  background-color: rgba(6, 23, 29, 0.88);
+  background-color: rgba(6, 23, 29, 0.94);
+  color: var(--text-light);
+}
+
+body.dark .site-header.header-scrolled {
+  background-color: rgba(6, 23, 29, 0.96);
   color: var(--text-light);
   border-bottom-color: rgba(33, 71, 86, 0.6);
 }
@@ -58,6 +74,33 @@ body.dark {
 body.light {
   background-color: var(--bg-light);
   color: var(--text-dark);
+}
+
+.mater-mint-heading {
+  color: var(--surface-teal);
+  transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.dark .mater-mint-heading {
+  color: var(--accent-mint);
+}
+
+.mater-adaptive-heading {
+  color: #000000;
+  transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.dark .mater-adaptive-heading {
+  color: #ffffff;
+}
+
+.mater-adaptive-card-title {
+  color: #06171d;
+  transition: color 0.35s ease;
+}
+
+body.dark .mater-adaptive-card-title {
+  color: #ebece7;
 }
 
 .font-display {
@@ -272,21 +315,8 @@ body.dark .btn-2-outline {
 }
 
 /* =========================
-   Custom Cursor (Desktop Pointer)
+   Custom Cursor (Desktop Pointer — Native cursor kept for 0ms click latency)
    ========================= */
-@media (pointer: fine) {
-  .custom-cursor-active,
-  .custom-cursor-active a,
-  .custom-cursor-active button {
-    cursor: none !important;
-  }
-  .custom-cursor-active input,
-  .custom-cursor-active textarea,
-  .custom-cursor-active select {
-    cursor: text !important;
-  }
-}
-
 .cursor-playground {
   position: fixed;
   inset: 0;
@@ -298,39 +328,39 @@ body.dark .btn-2-outline {
   position: fixed;
   top: 0;
   left: 0;
-  width: 28px;
-  height: 28px;
-  margin-left: -14px;
-  margin-top: -14px;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
   border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease;
-  background-color: rgba(0, 54, 75, 0.85);
-  border: 1.5px solid rgba(158, 252, 241, 0.85);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
-  color: var(--accent-mint);
+  transition: width 0.2s ease-out,
+    height 0.2s ease-out,
+    margin 0.2s ease-out,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+  background-color: transparent;
+  border: 1.5px solid rgba(0, 54, 75, 0.4);
+  color: var(--surface-teal);
+  will-change: transform;
 }
 
 .cursor-outer.is-link {
-  width: 40px;
-  height: 40px;
-  margin-left: -20px;
-  margin-top: -20px;
-  background-color: rgba(0, 54, 75, 0.92);
-  border-color: var(--accent-yellow);
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  background-color: rgba(0, 54, 75, 0.12);
+  border-color: var(--surface-teal);
 }
 
 body.dark .cursor-outer {
-  background-color: rgba(158, 252, 241, 0.92);
-  border-color: var(--accent-mint);
-  color: var(--surface-teal);
+  background-color: rgba(158, 252, 241, 0.06);
+  border-color: rgba(158, 252, 241, 0.55);
+  color: #ffffff;
 }
 
 .cursor-outer.is-expanded {
@@ -365,22 +395,65 @@ body.dark .cursor-outer {
   }
 }
 
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
 .marquee-track {
   display: flex;
   width: max-content;
   animation: marquee-scroll 28s linear infinite;
 }
 
-.marquee-track:hover {
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 28s linear infinite;
+}
+
+.marquee-track:hover,
+.marquee-track-reverse:hover {
   animation-play-state: paused;
 }
 
 /* =========================
    Bento Card Hover & Tag
    ========================= */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================
+   Mater Preloader Gradient Wipe Text
+   ========================= */
+.mater-preloader-text {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg, #c9c2b6, #c9c2b6 50%, #000 0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-size: 200% 100%;
+  background-position: 0% 100%;
+  color: #c9c2b6;
+  transition: background-position 1s ease;
+}
+
+.mater-preloader-text.is-filled {
+  background-position: -100% 100%;
+}
+
 .bento-card {
-  border-radius: 26px;
-  padding: 28px;
+  border-radius: 20px;
+  padding: 32px;
   position: relative;
   display: flex;
   flex-direction: column;

@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { MaterButton } from "./MaterButton";
@@ -20,11 +19,32 @@ export function Header() {
   const pathname = usePathname();
   const { navigateWithTransition } = usePageTransition();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const lastScrollY = useRef(0);
   const mobileDrawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  // Mater-style auto-hide header on downward scroll, reveal on upward scroll
+  useEffect(() => {
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      setScrolled(currentY > 24);
+
+      if (currentY > 60 && currentY > lastScrollY.current + 2 && !menuOpen) {
+        setHiddenOnScroll(true);
+      } else if (currentY < lastScrollY.current - 4 || currentY <= 40) {
+        setHiddenOnScroll(false);
+      }
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [menuOpen]);
 
   useEffect(() => {
     const drawer = mobileDrawerRef.current;
@@ -73,26 +93,20 @@ export function Header() {
 
   return (
     <>
-      <header className="site-header sticky top-0 z-50 w-full backdrop-blur-md">
-        <div className="container-mater flex h-20 items-center justify-between">
+      <header
+        className={`site-header fixed top-0 left-0 z-50 w-full ${
+          scrolled ? "header-scrolled backdrop-blur-md" : "header-top"
+        } ${hiddenOnScroll ? "header-hidden" : ""}`}
+      >
+        <div className="container-mater flex h-24 items-center justify-between">
           {/* Brand Wordmark */}
           <Link
             href="/"
             onClick={(e) => handleLink(e, "/")}
-            className="cursor-area cursor-link group flex items-center gap-3 text-inherit"
+            className="cursor-area cursor-link font-display text-2xl font-extrabold tracking-[-0.03em] text-inherit transition-opacity hover:opacity-80"
             title="SecureNode Home"
           >
-            <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-[#214756]/30 bg-[#00364b] shadow-sm transition-transform duration-300 group-hover:scale-105">
-              <Image
-                src="/images/securenode-logo.jpg"
-                alt="SecureNode Logo"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <span className="font-display text-xl font-extrabold tracking-tight">
-              SecureNode
-            </span>
+            SecureNode
           </Link>
 
           {/* Desktop Navigation */}

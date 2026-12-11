@@ -798,3 +798,70 @@ export const COMPLIANCE_BADGES = [
   "OWASP TOP 10",
   "ZERO TRUST",
 ];
+
+export interface FeaturedProjectItem {
+  id: string;
+  title: string;
+  image: string;
+  href: string;
+  category: "Offensive" | "Cloud & SOC" | "Compliance";
+  size: "largest" | "large" | "medium" | "small";
+  tags: string[];
+}
+
+export const FEATURED_PROJECTS: FeaturedProjectItem[] = [
+  {
+    id: "fintech-vapt",
+    title: "Enterprise Fintech Red-Team & VAPT (85% Exposure Reduction)",
+    image: "/images/service-vapt.jpg",
+    href: "/services/penetration-testing",
+    category: "Offensive",
+    size: "largest",
+    tags: ["Penetration Testing", "42 Vulnerabilities Fixed", "PCI DSS"],
+  },
+  {
+    id: "zero-trust-cloud",
+    title: "SaaS Multi-Cloud Zero-Trust Mesh (90% Leak Reduction)",
+    image: "/images/service-cloud.jpg",
+    href: "/services/cloud-security",
+    category: "Cloud & SOC",
+    size: "medium",
+    tags: ["Cloud Security", "AWS / Azure / GCP", "IAM Control"],
+  },
+  {
+    id: "managed-soc-24x7",
+    title: "24/7 Autonomous SIEM & SOC (87% Fewer Threats)",
+    image: "/images/hero-soc.jpg",
+    href: "/solutions/managed-security-services",
+    category: "Cloud & SOC",
+    size: "large",
+    tags: ["Managed SOC", "SIEM Integration", "Threat Hunting"],
+  },
+  {
+    id: "rapid-ir-vault",
+    title: "30-Minute Ransomware Containment & Recovery",
+    image: "/images/service-incident.jpg",
+    href: "/services/incident-response",
+    category: "Offensive",
+    size: "small",
+    tags: ["Incident Response", "4-Hour Recovery"],
+  },
+  {
+    id: "healthcare-hipaa",
+    title: "Healthcare HIPAA & ISO 27001 Readiness (100% Compliant)",
+    image: "/images/bento-defense.jpg",
+    href: "/industries/healthcare",
+    category: "Compliance",
+    size: "large",
+    tags: ["ISO 27001", "HIPAA", "24/7 IoT Defense"],
+  },
+  {
+    id: "network-9999-uptime",
+    title: "Enterprise Network Defense & 99.99% Uptime",
+    image: "/images/blog-zerotrust.jpg",
+    href: "/solutions/network-security-solutions",
+    category: "Compliance",
+    size: "medium",
+    tags: ["Zero Trust", "25,000+ Malware Blocked", "DDoS Shield"],
+  },
+];

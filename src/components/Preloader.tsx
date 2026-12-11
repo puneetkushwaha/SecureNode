@@ -1,94 +1,107 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Typed from "typed.js";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 
-const DAY_LINES: Record<number, string[]> = {
-  0: ["Sunday telemetry nominal. Zero-Trust standing watch."],
-  1: ["Monday threat scan ready. Systems hardened."],
-  2: ["Tuesday SOC check: All endpoints verified."],
-  3: ["Midweek audit check. Proactive defense active."],
-  4: ["Thursday defense grid online. Zero compromises."],
-  5: ["Friday deployment check. Cloud posture secured."],
-  6: ["Weekend perimeter active. Continuous 24/7 watch."],
+const DAY_QUOTES: Record<number, string[]> = {
+  0: [
+    "Sunday. Zero-Trust standing watch.",
+    "Calm before Monday’s threat scan...",
+    "Enjoy Sunday. Our SOC never sleeps.",
+  ],
+  1: [
+    "Monday. Let’s fortify the week.",
+    "New week, zero compromises.",
+    "Coffee first, then penetration testing...",
+  ],
+  2: [
+    "Tuesday. All endpoints verified.",
+    "Securing clouds while you build...",
+    "Hackers don’t take Tuesdays off.",
+  ],
+  3: [
+    "Wednesday. Halfway, zero breaches.",
+    "Midweek check: firewalls still holding.",
+    "Hump day? More like audit day...",
+  ],
+  4: [
+    "Can you smell Friday already?",
+    "Let the countdown to weekend begin...",
+    "Thursday. Almost there, systems hardened.",
+  ],
+  5: [
+    "Friday. Deploy safely, weekend’s near.",
+    "Patch today, relax all weekend...",
+    "Happy Friday. Perimeter locked tight.",
+  ],
+  6: [
+    "Saturday. 24/7 watch stays on.",
+    "Weekend mode: SOC still watching...",
+    "Go offline. We’ve got the perimeter.",
+  ],
 };
 
 export function Preloader() {
-  const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
+  const [visible, setVisible] = useState(true);
+  const [filled, setFilled] = useState(false);
+  const [line, setLine] = useState(() => DAY_QUOTES[new Date().getDay()][0]);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const typedTargetRef = useRef<HTMLSpanElement>(null);
+  const hasPlayedRef = useRef(false);
 
   useEffect(() => {
-    const alreadyShown = sessionStorage.getItem("sn_preloader_seen");
-    if (alreadyShown) return;
+    if (pathname !== "/" || hasPlayedRef.current) {
+      setVisible(false);
+      return;
+    }
+    hasPlayedRef.current = true;
 
-    setVisible(true);
-    sessionStorage.setItem("sn_preloader_seen", "1");
+    const day = new Date().getDay();
+    const options = DAY_QUOTES[day] ?? DAY_QUOTES[1];
+    const picked = options[Math.floor(Math.random() * options.length)];
+    setLine(picked);
 
-    let typed: Typed | null = null;
-    const timer = setTimeout(() => {
-      if (!typedTargetRef.current) return;
-      const day = new Date().getDay();
-      typed = new Typed(typedTargetRef.current, {
-        strings: DAY_LINES[day] ?? DAY_LINES[1],
-        typeSpeed: 22,
-        showCursor: true,
-        cursorChar: "_",
-        onComplete: () => {
-          setTimeout(() => {
-            if (!wrapRef.current) {
-              setVisible(false);
-              return;
-            }
-            gsap.to(wrapRef.current, {
-              yPercent: -100,
-              duration: 0.65,
-              ease: "power3.inOut",
-              onComplete: () => setVisible(false),
-            });
-          }, 320);
-        },
+    const raf = requestAnimationFrame(() => {
+      setFilled(true);
+    });
+
+    const fadeTimer = setTimeout(() => {
+      window.dispatchEvent(new CustomEvent("sn:preloader-done"));
+      if (!wrapRef.current) {
+        setVisible(false);
+        return;
+      }
+      gsap.to(wrapRef.current, {
+        opacity: 0,
+        duration: 0.5,
+        ease: "power2.out",
+        onComplete: () => setVisible(false),
       });
-    }, 30);
+    }, 1750);
 
     return () => {
-      clearTimeout(timer);
-      typed?.destroy();
+      cancelAnimationFrame(raf);
+      clearTimeout(fadeTimer);
     };
-  }, []);
+  }, [pathname]);
 
   if (!visible) return null;
 
   return (
     <div
       ref={wrapRef}
-      className="fixed inset-0 z-[9997] flex flex-col justify-between bg-[#06171d] px-8 py-10 text-[#ebece7]"
+      data-preloader
+      className="pointer-events-none fixed inset-0 z-[9997] flex items-center justify-center overflow-hidden bg-[#ebece7] px-5"
     >
-      <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#9efcf1]">
-        <span>SECURENODE // INITIALIZING DEFENSE MATRIX</span>
-        <button
-          type="button"
-          onClick={() => setVisible(false)}
-          className="cursor-area cursor-link rounded-full border border-[#214756] px-4 py-1.5 text-[11px] text-[#ebece7] hover:border-[#9efcf1] hover:text-[#9efcf1]"
-        >
-          Skip
-        </button>
-      </div>
-
-      <div className="max-w-3xl">
-        <p className="mb-3 font-mono text-xs text-[#48798c]">
-          [GHAZIABAD_SOC :: TLS 1.3 VERIFIED]
-        </p>
-        <div className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
-          <span ref={typedTargetRef} />
-        </div>
-      </div>
-
-      <div className="flex items-center gap-3 text-xs text-[#48798c]">
-        <span className="live-dot h-2 w-2 rounded-full bg-[#9efcf1]" />
-        <span>Loading SecureNode Digital Experience</span>
-      </div>
+      <h2
+        suppressHydrationWarning
+        className={`mater-preloader-text font-display max-w-5xl text-center text-[36px] font-extrabold leading-[0.92] tracking-[-0.03em] sm:text-[58px] 2xl:text-[78px] ${
+          filled ? "is-filled" : ""
+        }`}
+      >
+        {line}
+      </h2>
     </div>
   );
 }

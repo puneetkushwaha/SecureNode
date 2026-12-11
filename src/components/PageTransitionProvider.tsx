@@ -64,7 +64,7 @@ export function PageTransitionProvider({
 
       if (window.matchMedia("(min-width: 1200px)").matches) {
         lenis = new Lenis({
-          duration: 1.15,
+          duration: 0.65,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
         });
@@ -110,11 +110,10 @@ export function PageTransitionProvider({
       setBodyTheme("light");
 
       bgSections.forEach((section) => {
-        const isDark = section.dataset.background === "dark";
         ScrollTrigger.create({
           trigger: section,
-          start: isDark ? "top 75%" : "0% 55%",
-          end: "100% 55%",
+          start: "top 55%",
+          end: "bottom 55%",
           onEnter: () => setBodyTheme(section.dataset.background),
           onEnterBack: () => setBodyTheme(section.dataset.background),
         });
@@ -154,10 +153,10 @@ export function PageTransitionProvider({
           gsap.set(chars, { opacity: 0.15 });
           playReveal();
         } else {
-          gsap.set(chars, { opacity: 0 });
+          gsap.set(chars, { opacity: 0.08 });
           ScrollTrigger.create({
             trigger: el,
-            start: "top 92%",
+            start: "top 94%",
             once: true,
             onEnter: playReveal,
           });
@@ -235,7 +234,7 @@ export function PageTransitionProvider({
             .forEach((col) => {
               const yVal = Number(col.dataset.parallax || "0");
               gsap.to(col, {
-                yPercent: -yVal * 0.45,
+                yPercent: -yVal * 0.25,
                 ease: "none",
                 scrollTrigger: {
                   trigger: container,
@@ -249,16 +248,26 @@ export function PageTransitionProvider({
       }
     });
 
-    // Reveal curtain back up when route finishes mounting
+    // Keep ScrollTrigger synced if page height changes (e.g. filters, images)
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+    const ro = new ResizeObserver(() => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 100);
+    });
+    ro.observe(document.body);
+
+    // Reveal Mater-style white diagonal brush strips when route finishes mounting
     if (curtainRef.current && isTransitioningRef.current) {
-      gsap.to(curtainRef.current, {
-        yPercent: -100,
-        duration: 0.55,
+      const strips = curtainRef.current.querySelectorAll<HTMLElement>(".brush-strip");
+      gsap.to(strips, {
+        xPercent: 120,
+        duration: 0.36,
+        stagger: 0.03,
         ease: "power3.inOut",
         onComplete: () => {
           isTransitioningRef.current = false;
           if (curtainRef.current) {
-            gsap.set(curtainRef.current, { yPercent: 100, display: "none" });
+            gsap.set(curtainRef.current, { display: "none" });
           }
           ScrollTrigger.refresh();
         },
@@ -267,12 +276,16 @@ export function PageTransitionProvider({
       const id = setTimeout(() => ScrollTrigger.refresh(), 120);
       return () => {
         clearTimeout(id);
+        if (resizeTimer) clearTimeout(resizeTimer);
+        ro.disconnect();
         reverts.forEach((fn) => fn());
         ctx.revert();
       };
     }
 
     return () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      ro.disconnect();
       reverts.forEach((fn) => fn());
       ctx.revert();
     };
@@ -292,10 +305,13 @@ export function PageTransitionProvider({
       }
 
       isTransitioningRef.current = true;
-      gsap.set(curtainRef.current, { display: "flex", yPercent: 100 });
-      gsap.to(curtainRef.current, {
-        yPercent: 0,
-        duration: 0.42,
+      const strips = curtainRef.current.querySelectorAll<HTMLElement>(".brush-strip");
+      gsap.set(curtainRef.current, { display: "block" });
+      gsap.set(strips, { xPercent: -120 });
+      gsap.to(strips, {
+        xPercent: 0,
+        duration: 0.32,
+        stagger: 0.03,
         ease: "power3.inOut",
         onComplete: () => {
           router.push(href);
@@ -321,16 +337,20 @@ export function PageTransitionProvider({
     >
       {children}
 
-      {/* Page Transition Curtain */}
+      {/* Page Transition Curtain (Mater-style white diagonal brush wipe) */}
       <div
         ref={curtainRef}
         aria-hidden="true"
         style={{ display: "none" }}
-        className="fixed inset-0 z-[9995] items-center justify-center bg-[#00364b] text-[#9efcf1]"
+        className="pointer-events-none fixed inset-0 z-[9995] overflow-hidden"
       >
-        <div className="flex items-center gap-3 font-display text-2xl font-bold tracking-tight">
-          <span className="h-3 w-3 rounded-full bg-[#fffa78] animate-ping" />
-          <span>SecureNode</span>
+        <div className="absolute -inset-[30%] flex -rotate-[18deg] flex-col">
+          {[0, 1, 2, 3, 4].map((idx) => (
+            <div
+              key={idx}
+              className="brush-strip -my-[2px] flex-1 bg-white will-change-transform"
+            />
+          ))}
         </div>
       </div>
     </TransitionContext.Provider>

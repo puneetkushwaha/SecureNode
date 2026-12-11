@@ -15,7 +15,9 @@ export function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const finePointer =
+      window.matchMedia("(pointer: fine) and (hover: hover)").matches &&
+      window.innerWidth >= 1024;
     if (!finePointer) return;
 
     const outer = outerRef.current;
@@ -105,7 +107,7 @@ export function CustomCursor() {
     };
 
     const tickerFn = () => {
-      const dt = 1 - Math.pow(1 - 0.28, gsap.ticker.deltaRatio());
+      const dt = 1 - Math.pow(1 - 0.45, gsap.ticker.deltaRatio());
       pos.x += (target.x - pos.x) * dt;
       pos.y += (target.y - pos.y) * dt;
       setX(pos.x);
