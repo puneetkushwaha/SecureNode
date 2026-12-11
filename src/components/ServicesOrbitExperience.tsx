@@ -82,9 +82,11 @@ export function ServicesOrbitExperience() {
       }
 
       const vw = window.innerWidth;
+      const vh = window.innerHeight;
       const isMobile = vw < 768;
-      const rx = isMobile ? Math.min(vw * 0.35, 145) : Math.min(vw * 0.22, 310);
-      const ry = isMobile ? Math.min(vw * 0.36, 155) : Math.min(vw * 0.22, 275);
+      const rx = isMobile ? Math.min(vw * 0.35, 145) : Math.min(vw * 0.3, 410);
+      const ry = isMobile ? Math.min(vw * 0.34, 150) : Math.min(vh * 0.27, 235);
+      const yOffset = isMobile ? 20 : 38;
       const total = ringServices.length;
 
       for (let i = 0; i < total; i++) {
@@ -92,7 +94,7 @@ export function ServicesOrbitExperience() {
         if (!el) continue;
         const theta = (i / total) * Math.PI * 2 + orbitAngle;
         const x = Math.cos(theta) * rx;
-        const y = Math.sin(theta) * ry;
+        const y = Math.sin(theta) * ry + yOffset;
         const depthScale = 0.88 + 0.12 * ((Math.sin(theta) + 1) / 2);
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${depthScale.toFixed(3)})`;
         el.style.zIndex = String(Math.round(50 + Math.sin(theta) * 20));
@@ -134,14 +136,14 @@ export function ServicesOrbitExperience() {
   return (
     <div ref={trackRef} data-background="light" className="relative h-[420vh] bg-[#ebece7]">
       <section
-        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#ebece7] text-[#06171d]"
+        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#ebece7] pt-16 text-[#06171d]"
       >
-      {/* Center Intro Headline (Stage 1 — fades out on scroll) */}
+      {/* Center Intro Headline (Stage 1 — centered inside orbit, fades out on scroll) */}
       <div
         ref={titleRef}
-        className="pointer-events-none relative z-[140] flex max-w-2xl flex-col items-center px-6 text-center"
+        className="pointer-events-none relative z-[140] flex max-w-sm flex-col items-center px-6 pt-10 text-center"
       >
-        <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-black sm:text-6xl lg:text-[72px]">
+        <h1 className="font-display text-3xl font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-black sm:text-5xl lg:text-[50px]">
           Defense That
           <br />
           Holds Up.
@@ -175,13 +177,13 @@ export function ServicesOrbitExperience() {
             onMouseLeave={() => {
               pausedRef.current = false;
             }}
-            className="cursor-area cursor-arrow group pointer-events-auto absolute h-[155px] w-[120px] overflow-hidden rounded-[18px] bg-[#06171d] shadow-xl transition-transform duration-300 hover:shadow-2xl sm:h-[205px] sm:w-[158px] lg:h-[235px] lg:w-[180px]"
+            className="cursor-area cursor-arrow group pointer-events-auto absolute h-[145px] w-[112px] overflow-hidden rounded-[18px] bg-[#06171d] shadow-xl transition-transform duration-300 hover:shadow-2xl sm:h-[175px] sm:w-[135px] lg:h-[190px] lg:w-[148px]"
           >
             <Image
               src={svc.image}
               alt={svc.title}
               fill
-              sizes="(max-width: 768px) 130px, 200px"
+              sizes="(max-width: 768px) 130px, 160px"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </Link>
@@ -192,9 +194,10 @@ export function ServicesOrbitExperience() {
       <div
         ref={spotlightRef}
         style={{ opacity: 0, pointerEvents: "none" }}
-        className="container-mater relative z-[160] pt-16 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-[160] flex items-center justify-center pt-16 transition-opacity duration-300"
       >
-        <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="container-mater">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left: Large Pure Image Card (Zero text inside card) */}
           <div className="lg:col-span-5">
             <Link
@@ -278,6 +281,7 @@ export function ServicesOrbitExperience() {
                 />
               ))}
             </div>
+          </div>
           </div>
         </div>
       </div>

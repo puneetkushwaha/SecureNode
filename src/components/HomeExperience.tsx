@@ -369,14 +369,14 @@ export function HomeExperience() {
       <section
         ref={introSceneRef}
         data-background="light"
-        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden pt-28 pb-20 lg:pt-32"
+        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden pt-[245px] pb-[185px] xl:pt-[275px] xl:pb-[205px]"
       >
-        {/* 4 Floating Peripheral Visuals — Uniform 300x300 squares cropped at edges (Exact Mater position-1..4) */}
+        {/* 4 Floating Peripheral Visuals — Safe spacing below fixed header and around center copy */}
         <div className="pointer-events-none absolute inset-0 hidden lg:block">
-          {/* position-1: top-center-left */}
+          {/* position-1: top-center-left (strictly below 96px fixed header) */}
           <div
-            data-depth="1"
-            className="pointer-events-auto absolute left-[33%] -top-14 h-[310px] w-[310px] xl:-top-10 xl:h-[350px] xl:w-[350px]"
+            data-depth="0.45"
+            className="pointer-events-auto absolute left-[34%] top-[106px] h-[125px] w-[205px] xl:top-[114px] xl:h-[145px] xl:w-[235px]"
           >
             <Link
               href={HERO_FLOATING_CARDS[0].href}
@@ -396,8 +396,8 @@ export function HomeExperience() {
 
           {/* position-2: mid-left */}
           <div
-            data-depth="1.2"
-            className="pointer-events-auto absolute -left-14 top-[23%] h-[290px] w-[290px] xl:-left-10 xl:h-[330px] xl:w-[330px]"
+            data-depth="0.7"
+            className="pointer-events-auto absolute -left-8 top-[30%] h-[215px] w-[225px] xl:-left-6 xl:h-[250px] xl:w-[265px]"
           >
             <Link
               href={HERO_FLOATING_CARDS[1].href}
@@ -417,8 +417,8 @@ export function HomeExperience() {
 
           {/* position-3: bottom-left-center */}
           <div
-            data-depth="0.6"
-            className="pointer-events-auto absolute -bottom-24 left-[22%] h-[310px] w-[310px] xl:-bottom-24 xl:h-[350px] xl:w-[350px]"
+            data-depth="0.45"
+            className="pointer-events-auto absolute bottom-3 left-[17%] h-[125px] w-[205px] xl:bottom-5 xl:left-[19%] xl:h-[145px] xl:w-[240px]"
           >
             <Link
               href={HERO_FLOATING_CARDS[2].href}
@@ -438,8 +438,8 @@ export function HomeExperience() {
 
           {/* position-4: right-center */}
           <div
-            data-depth="1.2"
-            className="pointer-events-auto absolute -right-14 top-[35%] h-[290px] w-[290px] xl:-right-10 xl:h-[330px] xl:w-[330px]"
+            data-depth="0.7"
+            className="pointer-events-auto absolute -right-8 top-[33%] h-[215px] w-[225px] xl:-right-6 xl:h-[250px] xl:w-[265px]"
           >
             <Link
               href={HERO_FLOATING_CARDS[3].href}
@@ -460,17 +460,17 @@ export function HomeExperience() {
 
         {/* Center Hero Typography (Exact Mater text-intro) */}
         <div
-          data-depth="0.8"
+          data-depth="0.35"
           className="container-mater relative z-10 flex flex-col items-center px-6 text-center"
         >
           <h1
             ref={heroTitleRef}
-            className="font-display max-w-[700px] text-5xl font-extrabold leading-[0.92] tracking-[-0.04em] text-black sm:text-7xl lg:text-[84px] xl:text-[92px]"
+            className="font-display max-w-[540px] text-5xl font-extrabold leading-[0.94] tracking-[-0.04em] text-black sm:text-7xl lg:text-[74px] xl:text-[84px]"
           >
             Secure your digital future.
           </h1>
 
-          <p className="hero-stagger mt-6 max-w-[560px] text-lg leading-relaxed text-[#405c66] sm:text-xl">
+          <p className="hero-stagger mt-5 max-w-[490px] text-base leading-relaxed text-[#405c66] sm:text-lg">
             At SecureNode, our mission is to build digital trust through
             innovation, expertise, and proactive defense strategies.
           </p>
