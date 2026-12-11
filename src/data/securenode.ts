@@ -35,7 +35,9 @@ export interface SolutionItem {
 
 export interface IndustryItem {
   id: string;
+  tag: string;
   title: string;
+  image: string;
   shortDesc: string;
   overview: string;
   challenges: string[];
@@ -846,7 +848,9 @@ export const SOLUTIONS: SolutionItem[] = [
 export const INDUSTRIES: IndustryItem[] = [
   {
     id: "finance",
+    tag: "PCI DSS · RBI · FINTECH",
     title: "Finance & Banking",
+    image: "/images/service-vapt.jpg",
     shortDesc: "Securing digital transactions, fintech APIs, and PCI DSS / RBI compliance.",
     overview:
       "SecureNode provides end-to-end protection for financial institutions and fintechs, ensuring the integrity and confidentiality of digital transactions and customer assets.",
@@ -871,7 +875,9 @@ export const INDUSTRIES: IndustryItem[] = [
   },
   {
     id: "healthcare",
+    tag: "HIPAA · CLINICAL IOT",
     title: "Healthcare",
+    image: "/images/bento-defense.jpg",
     shortDesc: "HIPAA-ready security for hospital networks, EHRs, and connected devices.",
     overview:
       "SecureNode empowers healthcare organizations with HIPAA-aligned security frameworks, protecting patient data privacy and clinical uptime.",
@@ -896,7 +902,9 @@ export const INDUSTRIES: IndustryItem[] = [
   },
   {
     id: "education",
+    tag: "CAMPUS · LMS DEFENSE",
     title: "Education",
+    image: "/images/blog-zerotrust.jpg",
     shortDesc: "Defending universities, student data, and cloud LMS platforms.",
     overview:
       "SecureNode helps universities and ed-tech platforms defend student and faculty data while keeping digital learning fast and uninterrupted.",
@@ -921,7 +929,9 @@ export const INDUSTRIES: IndustryItem[] = [
   },
   {
     id: "government",
+    tag: "CRITICAL INFRASTRUCTURE",
     title: "Government",
+    image: "/images/hero-soc.jpg",
     shortDesc: "Critical infrastructure defense, citizen record protection, and real-time SOC.",
     overview:
       "SecureNode safeguards public-sector infrastructure, confidential citizen records, and digital governance portals with resilient security engineering.",
@@ -946,7 +956,9 @@ export const INDUSTRIES: IndustryItem[] = [
   },
   {
     id: "ecommerce",
+    tag: "CHECKOUT · BOT SHIELD",
     title: "E-Commerce",
+    image: "/images/service-cloud.jpg",
     shortDesc: "Safeguarding checkouts, payment gateways, and 99.9% storefront uptime.",
     overview:
       "SecureNode protects online retailers from payment skimming, bot abuse, DDoS outages, and account takeovers while preserving checkout speed.",
