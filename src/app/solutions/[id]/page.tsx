@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, CheckCircle2, ShieldAlert } from "lucide-react";
 import { SOLUTIONS } from "@/data/securenode";
 import { MaterButton } from "@/components/MaterButton";
@@ -18,7 +19,7 @@ export default async function SolutionDetailPage({
   if (!solution) notFound();
 
   return (
-    <div data-background="light" className="pt-14 pb-24">
+    <div data-background="light" className="pt-28 pb-24">
       <div className="container-narrow">
         <Link
           href="/solutions"
@@ -30,7 +31,7 @@ export default async function SolutionDetailPage({
 
         <div className="mt-8">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#48798c]">
-            SECURENODE SOLUTION
+            {solution.tag}
           </p>
           <h1
             data-anim="title"
@@ -41,6 +42,14 @@ export default async function SolutionDetailPage({
           <p className="mt-6 text-lg leading-relaxed text-[#405c66]">
             {solution.description}
           </p>
+          <div className="relative mt-8 h-64 w-full overflow-hidden rounded-[26px] border border-[#d9d3c6] sm:h-80">
+            <Image
+              src={solution.image}
+              alt={solution.title}
+              fill
+              className="object-cover"
+            />
+          </div>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">

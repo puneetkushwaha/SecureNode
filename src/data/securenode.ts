@@ -14,7 +14,9 @@ export interface ServiceItem {
 
 export interface SolutionItem {
   id: string;
+  tag: string;
   title: string;
+  image: string;
   shortDesc: string;
   description: string;
   challenges: string[];
@@ -312,7 +314,9 @@ export const SERVICES: ServiceItem[] = [
 export const SOLUTIONS: SolutionItem[] = [
   {
     id: "managed-security-services",
+    tag: "24/7 SOC OPERATIONS",
     title: "Managed Security Services",
+    image: "/images/hero-soc.jpg",
     shortDesc: "Proactive 24/7 SOC monitoring, SIEM triage, and threat prevention.",
     description:
       "Our Managed Security Services provide 24/7 monitoring, rapid incident response, and dedicated SOC engineering without the cost of building an in-house operations center.",
@@ -328,7 +332,9 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: "network-security-solutions",
+    tag: "ZERO-TRUST NETWORK",
     title: "Network Security Solutions",
+    image: "/images/blog-zerotrust.jpg",
     shortDesc: "Next-gen firewalls, IDS/IPS, segmentation, and Zero-Trust architecture.",
     description:
       "Next-generation firewalls, intrusion detection/prevention (IDS/IPS), and Zero-Trust network segmentation designed for modern hybrid teams.",
@@ -344,7 +350,9 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: "cloud-security-solutions",
+    tag: "MULTI-CLOUD POSTURE",
     title: "Cloud Security Solutions",
+    image: "/images/service-cloud.jpg",
     shortDesc: "Protect AWS, Azure, and GCP with IAM control, encryption, and automated auditing.",
     description:
       "End-to-end cloud security posture management across AWS, Azure, and GCP featuring strict IAM governance, encryption at rest/transit, and automated compliance auditing.",
@@ -360,7 +368,9 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: "data-protection-privacy",
+    tag: "ENCRYPTION & DLP",
     title: "Data Protection & Privacy",
+    image: "/images/bento-defense.jpg",
     shortDesc: "GDPR, HIPAA & ISO-aligned encryption, DLP monitoring, and access governance.",
     description:
       "Protect sensitive customer, financial, and healthcare records with enterprise encryption, Data Loss Prevention (DLP), and privacy-by-design controls.",
@@ -372,7 +382,9 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: "endpoint-application-security",
+    tag: "EDR & APP SHIELD",
     title: "Endpoint & App Security",
+    image: "/images/service-vapt.jpg",
     shortDesc: "Shield devices, APIs, and web apps from malware, ransomware, and exploits.",
     description:
       "Protect every laptop, server, API, and web application against zero-day exploits, ransomware, and automated bot abuse.",
@@ -384,7 +396,9 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: "identity-access-management",
+    tag: "IDENTITY GOVERNANCE",
     title: "Identity & Access Management (IAM)",
+    image: "/images/bento-defense.jpg",
     shortDesc: "MFA, SSO, PAM, and complete identity governance for frictionless zero-trust login.",
     description:
       "Unify authentication across employees and cloud apps with Multi-Factor Authentication (MFA), Single Sign-On (SSO), and Privileged Access Management (PAM).",
@@ -396,7 +410,9 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: "threat-intelligence-analytics",
+    tag: "AI THREAT HUNTING",
     title: "Threat Intelligence & Analytics",
+    image: "/images/hero-soc.jpg",
     shortDesc: "AI-powered behavioral analytics for early detection and active threat hunting.",
     description:
       "Transform raw security logs into actionable defense using behavioral analytics, IOC feeds, and proactive threat hunting.",
@@ -408,7 +424,9 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: "compliance-risk-management",
+    tag: "AUTOMATED GRC",
     title: "Compliance & Risk Management",
+    image: "/images/blog-zerotrust.jpg",
     shortDesc: "Automated GRC workflows, risk scoring, and audit-ready compliance reporting.",
     description:
       "Streamline Governance, Risk, and Compliance (GRC) with automated control checks, vendor risk scoring, and board-ready dashboards.",
@@ -420,7 +438,9 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: "business-continuity-incident-response",
+    tag: "RAPID RECOVERY & DR",
     title: "Business Continuity & DR",
+    image: "/images/service-incident.jpg",
     shortDesc: "Resilient disaster recovery playbooks, immutable backups, and rapid failover.",
     description:
       "Prepare, test, and recover critical systems with immutable backups, automated Disaster Recovery (DR) drills, and tested IR playbooks.",
@@ -432,7 +452,9 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: "security-awareness-training",
+    tag: "HUMAN FIREWALL",
     title: "Security Awareness & Training",
+    image: "/images/service-vapt.jpg",
     shortDesc: "Continuous phishing simulations and interactive cyber hygiene programs.",
     description:
       "Turn employees into an active line of defense with gamified simulations, micro-learning modules, and executive cyber briefings.",
