@@ -5,6 +5,10 @@ export interface ServiceItem {
   shortDesc: string;
   description: string;
   image: string;
+  metrics: Array<{ value: string; label: string }>;
+  methodology: Array<{ step: string; title: string; detail: string }>;
+  deliverables: string[];
+  faqs: Array<{ q: string; a: string }>;
   benefits: string[];
   features: string[];
   industries: string[];
@@ -143,6 +147,57 @@ export const SERVICES: ServiceItem[] = [
       "Identify vulnerabilities in your systems through simulated cyber attacks and strengthen your defense.",
     description:
       "Identify vulnerabilities in your system before attackers do. Our penetration testing simulates real-world attacks to uncover weaknesses in your network, applications, and infrastructure.",
+    metrics: [
+      { value: "85%", label: "Avg. exposure reduction" },
+      { value: "42+", label: "Critical flaws uncovered" },
+      { value: "7–14d", label: "Audit turnaround" },
+    ],
+    methodology: [
+      {
+        step: "01",
+        title: "Reconnaissance & Attack Surface Mapping",
+        detail:
+          "Enumerate domains, APIs, cloud endpoints, auth flows, and business logic to build a complete threat model before testing begins.",
+      },
+      {
+        step: "02",
+        title: "Manual + Automated Exploitation",
+        detail:
+          "Combine OWASP Top 10, PTES, and NIST methodologies with manual chained exploits—testing IDOR, privilege escalation, SSRF, SQLi, and auth bypasses.",
+      },
+      {
+        step: "03",
+        title: "Executive & Developer-Ready Reporting",
+        detail:
+          "Deliver CVSS-scored findings with step-by-step PoC reproduction, affected endpoints, and copy-paste remediation patches.",
+      },
+      {
+        step: "04",
+        title: "Guided Fixes & Free Verification Re-Test",
+        detail:
+          "Walk through fixes with your engineering team and re-test patched vulnerabilities to issue a clean compliance verification letter.",
+      },
+    ],
+    deliverables: [
+      "Executive Risk Summary & Compliance Attestation Letter",
+      "Technical Vulnerability Report with PoC Screenshots & Payloads",
+      "Developer Remediation Playbook & Patch Review Call",
+      "Complimentary 30-Day Verification Re-Test",
+    ],
+    faqs: [
+      {
+        q: "Do you offer Black-Box, Gray-Box, and White-Box testing?",
+        a: "Yes. We recommend Gray-Box testing for maximum depth—combining external attacker perspective with authenticated role testing across user/admin privileges.",
+      },
+      {
+        q: "Will penetration testing disrupt our live production environment?",
+        a: "No. We coordinate rate limits, test windows, and non-destructive payloads (or run against staging parity environments) to guarantee zero downtime.",
+      },
+      {
+        q: "Is the VAPT report accepted for ISO 27001, SOC 2, and RBI audits?",
+        a: "Yes. Our reports follow OWASP, PTES, and CVSS v3.1 standards and include a formal remediation verification certificate accepted by enterprise auditors.",
+      },
+    ],
     benefits: [
       "Prevent cyberattacks before they happen",
       "Enhance your overall security posture",
@@ -168,6 +223,28 @@ export const SERVICES: ServiceItem[] = [
       "Discover weak points before hackers do with deep system analysis and risk evaluation.",
     description:
       "Proactively identify, classify, and prioritize security flaws across your servers, APIs, and endpoints with structured vulnerability assessments.",
+    metrics: [
+      { value: "70%", label: "Vulnerability reduction" },
+      { value: "CVSS", label: "Risk-scored backlog" },
+      { value: "5–7d", label: "Baseline scan cycle" },
+    ],
+    methodology: [
+      { step: "01", title: "Asset Discovery", detail: "Catalog hosts, containers, APIs, and exposed ports across internal and external networks." },
+      { step: "02", title: "Deep Scanning & Triage", detail: "Run authenticated and unauthenticated checks while eliminating false positives manually." },
+      { step: "03", title: "Risk Prioritization", detail: "Rank findings by exploitability, blast radius, and CVSS severity for fast engineering sprints." },
+      { step: "04", title: "Patch Verification", detail: "Confirm remediation across critical assets and generate audit-ready tracking logs." },
+    ],
+    deliverables: [
+      "Prioritized Vulnerability Matrix (Critical to Low)",
+      "False-Positive Filtered Engineering Ticket Pack",
+      "Post-Remediation Verification Summary",
+    ],
+    faqs: [
+      {
+        q: "How is Vulnerability Assessment different from Penetration Testing?",
+        a: "Vulnerability Assessment broadly catalogs and prioritizes weaknesses across assets, whereas Penetration Testing actively exploits and chains flaws to measure real breach impact.",
+      },
+    ],
     benefits: [
       "Early risk detection across assets",
       "Improved security resilience and patch velocity",
@@ -193,6 +270,28 @@ export const SERVICES: ServiceItem[] = [
       "Protect your cloud apps and environments with multi-layer encryption, IAM, and continuous monitoring.",
     description:
       "Protect your AWS, Azure, and GCP workloads with multi-layer encryption, least-privilege IAM, posture reviews, and real-time threat monitoring.",
+    metrics: [
+      { value: "90%", label: "Less config leakage" },
+      { value: "3", label: "Major clouds covered" },
+      { value: "24/7", label: "Drift & IAM alerts" },
+    ],
+    methodology: [
+      { step: "01", title: "IAM & Architecture Review", detail: "Audit roles, service accounts, VPC peering, and public bucket/database exposures." },
+      { step: "02", title: "Kubernetes & Workload Hardening", detail: "Secure container images, secrets management, pod policies, and network segmentation." },
+      { step: "03", title: "Encryption & Logging Setup", detail: "Enforce KMS encryption, CloudTrail/GuardDuty telemetry, and automated posture guardrails." },
+      { step: "04", title: "Continuous Drift Monitoring", detail: "Catch misconfigurations in CI/CD IaC templates before they reach production." },
+    ],
+    deliverables: [
+      "CIS Benchmark Cloud Posture Scorecard",
+      "Least-Privilege IAM Policy Refactoring Plan",
+      "Hardened Terraform / IaC Security Guardrails",
+    ],
+    faqs: [
+      {
+        q: "Which cloud providers do you audit and secure?",
+        a: "We secure AWS, Microsoft Azure, Google Cloud Platform (GCP), and hybrid Kubernetes clusters.",
+      },
+    ],
     benefits: [
       "Secure multi-cloud assets and storage",
       "Zero-trust access and data encryption",
@@ -218,6 +317,28 @@ export const SERVICES: ServiceItem[] = [
       "Fast cyberattack response with expert-led investigation, containment, and recovery.",
     description:
       "Act decisively against active cyber threats with our expert-led forensic investigation, rapid containment, eradication, and recovery process.",
+    metrics: [
+      { value: "<30m", label: "Containment target" },
+      { value: "24/7", label: "Emergency IR desk" },
+      { value: "100%", label: "Forensic chain of custody" },
+    ],
+    methodology: [
+      { step: "01", title: "Immediate Triage & Scoping", detail: "Isolate compromised endpoints, revoke exposed tokens, and preserve volatile forensic evidence." },
+      { step: "02", title: "Threat Eradication", detail: "Hunt persistence mechanisms, C2 channels, and lateral movement across Active Directory and cloud." },
+      { step: "03", title: "Clean Recovery", detail: "Restore verified backups safely and rotate credentials, keys, and certificates." },
+      { step: "04", title: "Post-Incident Hardening", detail: "Deliver root-cause forensics and close entry vectors permanently." },
+    ],
+    deliverables: [
+      "Incident Timeline & Root-Cause Forensic Report",
+      "IOC & Persistence Removal Verification",
+      "Executive & Regulatory Breach Readiness Brief",
+    ],
+    faqs: [
+      {
+        q: "How fast can SecureNode respond to an active ransomware or breach event?",
+        a: "Our Incident Response engineers initiate remote triage within 30 minutes of escalation.",
+      },
+    ],
     benefits: [
       "Minimize operational downtime",
       "Reduce financial and regulatory losses",
@@ -243,6 +364,28 @@ export const SERVICES: ServiceItem[] = [
       "Meet global standards like GDPR, ISO 27001, HIPAA, and PCI DSS with structured guidance.",
     description:
       "Ensure your organization meets global security and privacy standards such as GDPR, ISO 27001, HIPAA, and RBI/PCI DSS frameworks with audit-ready documentation.",
+    metrics: [
+      { value: "60%", label: "Faster audit readiness" },
+      { value: "5+", label: "Global frameworks" },
+      { value: "100%", label: "Evidence traceability" },
+    ],
+    methodology: [
+      { step: "01", title: "Control Gap Assessment", detail: "Map current engineering and operational controls against ISO 27001, SOC 2, HIPAA, or GDPR." },
+      { step: "02", title: "Policy & SOP Authoring", detail: "Draft practical, auditor-approved security policies tailored to your actual workflows." },
+      { step: "03", title: "Technical Control Implementation", detail: "Deploy encryption, MFA, logging, and vendor risk tracking to close gaps." },
+      { step: "04", title: "Mock Audit & Certification Support", detail: "Run readiness walkthroughs and support external auditor evidence reviews." },
+    ],
+    deliverables: [
+      "Control Gap Matrix & Remediation Roadmap",
+      "Customized Security Policy & SOP Suite",
+      "Audit-Ready Evidence Package",
+    ],
+    faqs: [
+      {
+        q: "How long does it take to prepare for ISO 27001 or HIPAA compliance?",
+        a: "Most lean SaaS and healthcare teams achieve full audit readiness in 6 to 10 weeks with our structured roadmap.",
+      },
+    ],
     benefits: [
       "Pass enterprise & regulatory audits faster",
       "Avoid compliance penalties and deal blockers",
@@ -268,6 +411,28 @@ export const SERVICES: ServiceItem[] = [
       "Round-the-clock SIEM monitoring and proactive threat hunting to stop risks before escalation.",
     description:
       "Round-the-clock threat monitoring and secure SDLC integration to detect, analyze, and neutralize risks before they impact production.",
+    metrics: [
+      { value: "24/7", label: "Continuous SOC watch" },
+      { value: "93%", label: "Detection accuracy" },
+      { value: "<15m", label: "Alert triage SLA" },
+    ],
+    methodology: [
+      { step: "01", title: "Telemetry Ingestion", detail: "Connect cloud logs, endpoints, firewalls, and SaaS audit streams into centralized SIEM rules." },
+      { step: "02", title: "Behavioral Correlation", detail: "Filter noisy alerts using tuned detection rules and anomaly baselines." },
+      { step: "03", title: "Analyst Verification", detail: "24/7 SOC engineers validate suspicious logins, lateral movement, and API abuse." },
+      { step: "04", title: "Automated Containment", detail: "Trigger playbook isolation and real-time escalation before impact spreads." },
+    ],
+    deliverables: [
+      "24/7 SIEM & EDR Telemetry Integration",
+      "Custom Threat Detection & Escalation Playbooks",
+      "Monthly Executive Threat Posture Briefings",
+    ],
+    faqs: [
+      {
+        q: "Can you integrate with our existing AWS, Cloudflare, and endpoint tools?",
+        a: "Yes. We ingest logs directly from AWS/GCP/Azure, Cloudflare, CrowdStrike, SentinelOne, Wazuh, and identity providers.",
+      },
+    ],
     benefits: [
       "Real-time anomaly & intrusion alerts",
       "Continuous 24/7 SOC visibility",
@@ -293,6 +458,28 @@ export const SERVICES: ServiceItem[] = [
       "Train your engineering and operations teams to spot phishing, social engineering, and secure-code flaws.",
     description:
       "Empower your workforce with practical phishing simulations, role-based security drills, and secure development workshops.",
+    metrics: [
+      { value: "85%", label: "Fewer phishing clicks" },
+      { value: "100%", label: "Completion tracking" },
+      { value: "OWASP", label: "Dev-focused labs" },
+    ],
+    methodology: [
+      { step: "01", title: "Baseline Phishing Simulation", detail: "Measure initial susceptibility across departments with realistic, safe simulations." },
+      { step: "02", title: "Role-Based Training Tracks", detail: "Run tailored modules for engineering (OWASP Top 10), finance (BEC fraud), and leadership." },
+      { step: "03", title: "Interactive Drills", detail: "Hands-on labs covering credential safety, MFA fatigue, and secure code reviews." },
+      { step: "04", title: "Quarterly Risk Scorecards", detail: "Track measurable risk reduction and generate compliance training certificates." },
+    ],
+    deliverables: [
+      "Department Risk & Click-Rate Benchmark Report",
+      "Live Workshops for Engineering & Operations",
+      "Compliance Training Completion Certificates",
+    ],
+    faqs: [
+      {
+        q: "Do you run developer-specific OWASP secure coding workshops?",
+        a: "Yes. Our engineers lead hands-on sessions demonstrating real exploit patterns and secure fixes in Node, React, Python, and cloud APIs.",
+      },
+    ],
     benefits: [
       "Dramatically reduce human-error breaches",
       "Build a security-first engineering culture",
