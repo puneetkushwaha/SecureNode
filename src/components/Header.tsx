@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
-  { label: "Insights", href: "/blog" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export function Header() {

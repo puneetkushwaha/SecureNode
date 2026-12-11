@@ -56,6 +56,7 @@ export interface BlogArticle {
   author: string;
   date: string;
   readTime: string;
+  keyTakeaways: string[];
   paragraphs: string[];
 }
 
@@ -985,15 +986,206 @@ export const INDUSTRIES: IndustryItem[] = [
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
-    id: "zero-trust",
-    category: "ARCHITECTURE",
-    title: "Building a Zero-Trust Environment",
+    id: "agentic-ai-security-guardrails",
+    category: "AI SECURITY",
+    title: "Securing Agentic AI Workflows & MCP Tool Pipelines",
+    image: "/images/hero-soc.jpg",
+    excerpt:
+      "How to isolate tool-calling AI agents with least-privilege OAuth scopes, sandboxing, and prompt-injection defenses.",
+    author: "Rohit Sharma",
+    date: "08 Dec, 2026",
+    readTime: "6 min read",
+    keyTakeaways: [
+      "Treat untrusted web/email inputs as hostile data, never executable instructions.",
+      "Scope every MCP and API tool token to single-tenant, short-lived permissions.",
+      "Log every autonomous tool invocation with immutable audit trails.",
+    ],
+    paragraphs: [
+      "Enterprise AI has moved rapidly from passive chat assistants to autonomous agents that query databases, execute shell commands, open pull requests, and trigger financial workflows via Model Context Protocol (MCP) servers.",
+      "That shift expands the attack surface dramatically. A single indirect prompt injection hidden inside a PDF, support ticket, or third-party webpage can hijack an over-privileged agent into exfiltrating environment secrets or calling internal admin APIs.",
+      "At SecureNode, we harden agentic stacks using deterministic security boundaries outside the model prompt: strict allowlisted network egress, ephemeral sandbox containers for tool execution, human-in-the-loop confirmation gates for destructive writes, and scoped OAuth tokens instead of shared service-role keys.",
+      "Before shipping any AI workflow into production, run red-team prompt-injection exercises alongside standard API penetration testing to verify that policy enforcement holds even when the model is manipulated.",
+    ],
+  },
+  {
+    id: "post-quantum-cryptography-readiness",
+    category: "CRYPTOGRAPHY",
+    title: "Post-Quantum Readiness: Migrating TLS & Keys Early",
+    image: "/images/bento-defense.jpg",
+    excerpt:
+      "Why 'harvest now, decrypt later' threats make cryptographic agility an urgent 2026 engineering priority.",
+    author: "Sneha Verma",
+    date: "29 Nov, 2026",
+    readTime: "7 min read",
+    keyTakeaways: [
+      "Inventory every RSA/ECC certificate, JWT signer, and long-lived encrypted archive.",
+      "Adopt hybrid ML-KEM key exchange at edge load balancers where supported.",
+      "Design key-rotation automation so algorithm swaps don't break legacy clients.",
+    ],
+    paragraphs: [
+      "Even before fault-tolerant quantum computers break classical RSA-2048 or elliptic-curve cryptography at scale, nation-state and persistent threat actors actively capture encrypted traffic today with the goal of decrypting sensitive records years from now.",
+      "With NIST standardized post-quantum algorithms (ML-KEM and ML-DSA) rolling into TLS libraries, CDNs, and cloud KMS services, financial, healthcare, and government teams can begin phased hybrid adoption without rewriting application logic.",
+      "Start with a Cryptographic Bill of Materials (CBOM): map where long-retention PII, signing keys, and VPN tunnels rely on vulnerable primitives, then automate certificate lifecycle management so cryptographic agility becomes routine.",
+    ],
+  },
+  {
+    id: "api-bola-broken-authorization",
+    category: "OFFENSIVE VAPT",
+    title: "Why BOLA & Broken Authorization Still Top API Breaches",
+    image: "/images/service-vapt.jpg",
+    excerpt:
+      "Automated scanners miss business-logic flaws—here is how manual red teaming uncovers object-level IDORs.",
+    author: "Arjun Mehta",
+    date: "17 Nov, 2026",
+    readTime: "5 min read",
+    keyTakeaways: [
+      "Broken Object Level Authorization (BOLA) accounts for the highest-impact API leaks.",
+      "Enforce ownership checks inside data-access layers, not only route middleware.",
+      "Test GraphQL, REST, and webhook callbacks across multiple authenticated roles.",
+    ],
+    paragraphs: [
+      "Across dozens of web and mobile VAPT engagements this year, the fastest path to sensitive customer records wasn't an exotic zero-day—it was Broken Object Level Authorization (BOLA) on authenticated REST and GraphQL endpoints.",
+      "Automated vulnerability scanners rarely catch BOLA because the endpoint returns a clean HTTP 200 JSON response; only a human tester comparing Tenant A's JWT against Tenant B's invoice ID recognizes the cross-tenant leak.",
+      "Fix authorization structurally by binding tenant and user predicates directly inside repository/ORM queries and pairing every new endpoint with negative multi-tenant integration tests.",
+    ],
+  },
+  {
+    id: "passkeys-fido2-phishing-defense",
+    category: "IDENTITY",
+    title: "Beyond OTPs: Deploying Passkeys Against AiTM Phishing",
     image: "/images/blog-zerotrust.jpg",
     excerpt:
-      "Why perimeter-only firewalls fail modern hybrid teams, and how Zero-Trust stops lateral movement.",
-    author: "Sneha Verma",
-    date: "03 Nov, 2025",
+      "Adversary-in-the-Middle proxy kits bypass SMS and TOTP codes—FIDO2 origin binding stops them cold.",
+    author: "Aisha Khan",
+    date: "04 Nov, 2026",
     readTime: "5 min read",
+    keyTakeaways: [
+      "Reverse-proxy phishing kits steal session cookies alongside 6-digit TOTP codes.",
+      "WebAuthn/Passkeys cryptographically bind authentication to the exact domain origin.",
+      "Prioritize FIDO2 hardware keys for cloud admins, finance approvers, and CI/CD.",
+    ],
+    paragraphs: [
+      "Traditional MFA using SMS or authenticator-app TOTP codes no longer stops modern phishing. Adversary-in-the-Middle (AiTM) kits sit between the victim and your real SSO login page, forwarding credentials and OTPs in real time to hijack the resulting session cookie.",
+      "FIDO2 Passkeys and hardware security keys eliminate this entire attack class because the browser signs a challenge scoped strictly to the legitimate origin domain. A lookalike phishing domain cannot obtain a valid cryptographic signature.",
+      "Roll out phishing-resistant MFA first to privileged cloud accounts, production deployers, and finance teams before expanding across the full organization.",
+    ],
+  },
+  {
+    id: "kubernetes-runtime-hardening",
+    category: "CLOUD SECURITY",
+    title: "Kubernetes Runtime Hardening: Stopping Container Escapes",
+    image: "/images/service-cloud.jpg",
+    excerpt:
+      "From non-root pods and eBPF syscall monitoring to tight network policies in multi-tenant clusters.",
+    author: "Manav Singh",
+    date: "21 Oct, 2026",
+    readTime: "6 min read",
+    keyTakeaways: [
+      "Enforce Pod Security Standards (Restricted) to block privileged containers.",
+      "Use read-only root filesystems and drop unnecessary Linux capabilities.",
+      "Isolate east-west pod traffic with default-deny NetworkPolicies.",
+    ],
+    paragraphs: [
+      "Passing a static Dockerfile scan in CI is only half the battle. Once workloads run in production Kubernetes clusters, overly broad service-account tokens, writable hostPath mounts, and flat pod-to-pod networking let a single compromised microservice pivot cluster-wide.",
+      "Combine admission controllers that reject privileged pods with eBPF-based runtime sensors that alert on unexpected shells, crypto-miners, or sensitive `/proc` reads.",
+      "Pair workload hardening with short-lived IAM roles for service accounts (IRSA/Workload Identity) so containers never hold static cloud credentials.",
+    ],
+  },
+  {
+    id: "dpdp-act-compliance-blueprint",
+    category: "COMPLIANCE",
+    title: "India’s DPDP Act & ISO 27001: Practical Controls",
+    image: "/images/bento-defense.jpg",
+    excerpt:
+      "Translating consent notices, data minimization, and breach-reporting mandates into clean engineering specs.",
+    author: "Neha Sharma",
+    date: "09 Oct, 2026",
+    readTime: "5 min read",
+    keyTakeaways: [
+      "Map PII lifecycles from collection and consent through deletion SLAs.",
+      "Automate encryption, access logging, and vendor sub-processor inventories.",
+      "Align DPDP readiness directly with ISO 27001 Annex A controls to avoid double work.",
+    ],
+    paragraphs: [
+      "For Indian SaaS, fintech, and healthcare companies, privacy compliance is now a board-level requirement. Rather than treating India's Digital Personal Data Protection (DPDP) Act and ISO 27001 as separate spreadsheet exercises, engineering teams can satisfy both through unified technical controls.",
+      "Implement explicit consent versioning, strict database column classification for personal data, automated retention/erasure jobs, and verified breach-detection telemetry so incident notifications are backed by accurate forensic logs.",
+    ],
+  },
+  {
+    id: "supply-chain-npm-ci-defense",
+    category: "DEVSECOPS",
+    title: "Hardening CI/CD & Dependencies Against Supply-Chain Attacks",
+    image: "/images/service-vapt.jpg",
+    excerpt:
+      "Lockfiles, OIDC keyless deployments, and pinned GitHub Actions prevent compromised packages from shipping.",
+    author: "Rohit Verma",
+    date: "24 Sep, 2026",
+    readTime: "6 min read",
+    keyTakeaways: [
+      "Pin third-party GitHub Actions to full commit SHAs rather than mutable version tags.",
+      "Replace long-lived cloud deploy secrets with short-lived OIDC federation.",
+      "Audit install scripts (`postinstall`) and enforce strict lockfile integrity in CI.",
+    ],
+    paragraphs: [
+      "Attackers increasingly target build pipelines rather than production firewalls because CI runners hold cloud deploy credentials, signing keys, and direct access to customer releases.",
+      "Simple hygiene eliminates most supply-chain risk: run `npm ci --ignore-scripts` where feasible, pin workflow actions to verified commit SHAs, enforce branch protection with signed commits, and replace static AWS/GCP secrets with OIDC federation scoped per branch.",
+    ],
+  },
+  {
+    id: "ransomware-microsegmentation",
+    category: "INCIDENT RESPONSE",
+    title: "Containing Ransomware Under 30 Minutes with Segmentation",
+    image: "/images/service-incident.jpg",
+    excerpt:
+      "Why flat corporate networks turn one clicked invoice into total downtime—and how Zero-Trust containment works.",
+    author: "Aisha Khan",
+    date: "11 Sep, 2026",
+    readTime: "5 min read",
+    keyTakeaways: [
+      "Block workstation-to-workstation SMB/RDP lateral movement by default.",
+      "Maintain immutable, cross-account backups that compromised admin keys cannot delete.",
+      "Pre-stage automated EDR host-isolation playbooks before an incident hits.",
+    ],
+    paragraphs: [
+      "In modern ransomware attacks, encryption is the final noisy step—lateral propagation and backup destruction happen quietly first. When endpoints, file servers, and domain controllers share a flat network, malware spreads across hundreds of hosts in minutes.",
+      "Micro-segmentation plus automated EDR isolation shrinks the blast radius to a single workstation, giving incident responders time to contain the host, revoke active tokens, and restore operations cleanly without paying a ransom.",
+    ],
+  },
+  {
+    id: "llm-prompt-injection-dlp",
+    category: "AI SECURITY",
+    title: "Preventing Prompt Injection & Data Leakage in Enterprise AI",
+    image: "/images/hero-soc.jpg",
+    excerpt:
+      "Designing RAG pipelines with document-level ACLs, output validation, and PII redaction layers.",
+    author: "Saanvi Gupta",
+    date: "28 Aug, 2026",
+    readTime: "5 min read",
+    keyTakeaways: [
+      "Enforce user-level authorization inside vector retrieval before chunks reach the LLM.",
+      "Redact sensitive PII/secrets prior to third-party inference calls.",
+      "Validate structured model outputs strictly before rendering or database writes.",
+    ],
+    paragraphs: [
+      "When teams build internal Retrieval-Augmented Generation (RAG) assistants over HR docs, contracts, and engineering wikis, forgetting document-level access control turns the chatbot into an instant privilege-escalation engine.",
+      "Every retrieval query must carry the caller's verified identity permissions, filter vector chunks at query time, and sanitize model responses so neither internal secrets nor injected HTML/script payloads reach end users.",
+    ],
+  },
+  {
+    id: "zero-trust",
+    category: "ARCHITECTURE",
+    title: "Building a Zero-Trust Environment for Hybrid Teams",
+    image: "/images/blog-zerotrust.jpg",
+    excerpt:
+      "Why perimeter-only firewalls fail distributed engineering teams, and how Zero-Trust stops lateral movement.",
+    author: "Sneha Verma",
+    date: "14 Aug, 2026",
+    readTime: "5 min read",
+    keyTakeaways: [
+      "Verify device posture alongside user identity before granting internal app access.",
+      "Replace legacy split-tunnel VPNs with identity-aware ZTNA proxies.",
+      "Continuously re-evaluate session risk instead of trusting a login for 30 days.",
+    ],
     paragraphs: [
       "Traditional castle-and-moat security assumed everything inside the corporate network could be trusted. In an era of multi-cloud apps, remote engineering teams, and third-party APIs, that perimeter no longer exists.",
       "Zero-Trust replaces implicit network trust with continuous verification: every user, device, and microservice must authenticate, authorize, and prove healthy posture before accessing any resource.",
@@ -1001,109 +1193,103 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
+    id: "cloud-iam-drift-detection",
+    category: "CLOUD SECURITY",
+    title: "Catching AWS, Azure & GCP IAM Drift Before Exploitation",
+    image: "/images/service-cloud.jpg",
+    excerpt:
+      "Manual console hotfixes silently break Terraform state and expose wildcard privileges—here is how to detect them.",
+    author: "Arjun Mehta",
+    date: "27 Jul, 2026",
+    readTime: "5 min read",
+    keyTakeaways: [
+      "Alert immediately on console-created IAM users, access keys, and public security groups.",
+      "Audit unused permissions quarterly to enforce least privilege.",
+      "Require break-glass justification for temporary production elevation.",
+    ],
+    paragraphs: [
+      "Even teams with pristine Terraform repositories suffer from 'ClickOps' drift during late-night production debugging: an engineer temporarily attaches `AdministratorAccess` or opens port `0.0.0.0/0` in the console and forgets to revert it.",
+      "Continuous Cloud Security Posture Management (CSPM) paired with real-time CloudTrail/Activity Log alerts catches unauthorized IAM and firewall mutations within seconds—keeping production tightly aligned with reviewed infrastructure code.",
+    ],
+  },
+  {
     id: "ai-in-cybersecurity",
-    category: "THREAT INTEL",
-    title: "AI in Cybersecurity: Defense vs. Offense",
+    category: "SOC OPERATIONS",
+    title: "AI in the SOC: Cutting Alert Fatigue Without Missing Threats",
     image: "/images/hero-soc.jpg",
     excerpt:
-      "How machine learning accelerates SOC triage and detects subtle anomalies before breaches escalate.",
+      "How behavioral correlation turns 10,000 noisy daily logs into high-confidence analyst escalations.",
     author: "Rohit Sharma",
-    date: "10 Nov, 2025",
+    date: "08 Jul, 2026",
     readTime: "6 min read",
+    keyTakeaways: [
+      "Group related alerts by entity and timeline instead of triaging isolated events.",
+      "Automate repetitive enrichment (IP reputation, asset owner, recent deploys).",
+      "Keep human analysts focused on attack-chain validation and containment.",
+    ],
     paragraphs: [
-      "Modern attackers use automation to scan exposed endpoints, craft convincing phishing lures, and exploit misconfigurations within minutes of deployment.",
-      "Defenders must respond with equal speed. Behavioral analytics and automated SIEM correlation help SOC analysts cut through thousands of noisy alerts to isolate real lateral movement or credential abuse.",
-      "Combining AI-assisted detection with human red-team expertise ensures organizations stay ahead of both automated bots and targeted adversaries.",
+      "Security teams rarely miss breaches because they lacked logs—they miss them because genuine attacker signals are buried under thousands of unactionable alerts.",
+      "Modern SOC engineering uses entity-level correlation and automated enrichment to collapse noisy alert storms into clear attack timelines, empowering analysts to investigate and contain real threats in minutes.",
+    ],
+  },
+  {
+    id: "nextjs-csp-edge-hardening",
+    category: "WEB SECURITY",
+    title: "Hardening Next.js & Edge Web Apps with Strict CSP & HSTS",
+    image: "/images/blog-zerotrust.jpg",
+    excerpt:
+      "Nonce-based Content Security Policies, SSRF protection on server actions, and clean header hygiene.",
+    author: "Saanvi Gupta",
+    date: "19 Jun, 2026",
+    readTime: "5 min read",
+    keyTakeaways: [
+      "Ship strict `Content-Security-Policy`, `HSTS`, and `X-Frame-Options` headers by default.",
+      "Validate every URL fetched server-side to prevent internal metadata SSRF.",
+      "Audit client-bundled environment variables to ensure zero server secrets leak.",
+    ],
+    paragraphs: [
+      "High-performing React and Next.js applications blur the boundary between frontend UI and server APIs. Misconfigured server actions, unvalidated redirect targets, or missing CSP directives can turn a minor XSS bug into full session theft.",
+      "SecureNode pairs crisp frontend architecture with strict security headers, server-side input validation, and automated bundle audits so speed and security reinforce one another.",
     ],
   },
   {
     id: "cyber-threats-2025",
     category: "ADVISORY",
-    title: "Top 5 Cyber Threats Targeting Modern Businesses",
+    title: "Top 5 Attack Vectors Targeting Fintech & SaaS Platforms",
     image: "/images/service-incident.jpg",
     excerpt:
-      "From API misconfigurations and supply-chain compromises to ransomware—what to harden first.",
-    author: "Aisha Khan",
-    date: "21 Nov, 2025",
+      "From webhook spoofing and race-condition payment bugs to OAuth token leaks—what our red team finds most.",
+    author: "Neha Sharma",
+    date: "02 Jun, 2026",
     readTime: "5 min read",
+    keyTakeaways: [
+      "Verify cryptographic webhook signatures and idempotency keys on every payment callback.",
+      "Test concurrent race conditions on wallet, coupon, and transfer endpoints.",
+      "Rotate exposed tokens immediately via automated secret scanning.",
+    ],
     paragraphs: [
-      "1. Cloud & API Misconfigurations: Over-permissive IAM roles and unauthenticated API endpoints remain the fastest path to data exposure.",
-      "2. Identity & Credential Attacks: Phishing-resistant MFA is essential as attackers increasingly target session tokens and SSO portals rather than brute-forcing passwords.",
-      "3. Ransomware & Supply-Chain Exploits: Regular penetration testing, immutable backups, and dependency auditing dramatically limit blast radius and recovery time.",
+      "Fintech and SaaS platforms face specialized business-logic threats beyond basic OWASP injection checks. Concurrent race conditions on balance transfers, unverified payment webhook callbacks, and leaked OAuth refresh tokens consistently appear in real-world breach postmortems.",
+      "Pairing threat-model-driven penetration testing with idempotent backend transactions closes these high-impact gaps before launch.",
     ],
   },
   {
     id: "how-security-impacts-growth",
     category: "STRATEGY",
-    title: "How Security Directly Impacts Business Growth",
+    title: "How Verified VAPT & SOC 2 Accelerate Enterprise Deals",
     image: "/images/service-vapt.jpg",
     excerpt:
-      "Security isn't a cost center—verified compliance and resilience unlock enterprise deals faster.",
-    author: "Neha Sharma",
-    date: "25 Nov, 2025",
-    readTime: "4 min read",
-    paragraphs: [
-      "Enterprise buyers in finance, healthcare, and SaaS evaluate security posture before signing contracts. A clean VAPT report and ISO 27001 or SOC 2 readiness shorten procurement cycles by months.",
-      "Building security into your software development lifecycle (SDLC) from day one also eliminates expensive emergency hotfixes and reputational damage later.",
-    ],
-  },
-  {
-    id: "exploring-future-tech",
-    category: "ENGINEERING",
-    title: "Securing Next-Gen Cloud & Quantum-Ready Systems",
-    image: "/images/service-cloud.jpg",
-    excerpt:
-      "Preparing digital infrastructure with cryptographic agility and automated compliance.",
-    author: "Arjun Mehta",
-    date: "28 Nov, 2025",
-    readTime: "4 min read",
-    paragraphs: [
-      "As organizations adopt edge computing, AI agents, and distributed microservices, infrastructure complexity grows rapidly.",
-      "Future-ready security requires automated infrastructure-as-code scanning, strong cryptographic hygiene, and continuous observability built directly into deployment pipelines.",
-    ],
-  },
-  {
-    id: "innovating-with-ai",
-    category: "DIGITAL TECH",
-    title: "Innovating Safely with AI & Automation",
-    image: "/images/bento-defense.jpg",
-    excerpt:
-      "Deploying AI workflows in enterprise environments without leaking sensitive business data.",
-    author: "Rohit Verma",
-    date: "12 Nov, 2025",
-    readTime: "4 min read",
-    paragraphs: [
-      "AI adoption brings unmatched productivity, but shadow AI usage and unvalidated model inputs introduce new data governance and prompt-injection risks.",
-      "Establishing clear DLP guardrails, role-based access, and audit trails lets teams innovate rapidly while keeping proprietary data protected.",
-    ],
-  },
-  {
-    id: "web-trends-2025",
-    category: "WEB SECURITY",
-    title: "Modern Web Architecture & Secure Performance",
-    image: "/images/blog-zerotrust.jpg",
-    excerpt:
-      "Why edge rendering, strict CSP headers, and clean frontend engineering matter together.",
-    author: "Saanvi Gupta",
-    date: "05 Nov, 2025",
-    readTime: "4 min read",
-    paragraphs: [
-      "High-performing web platforms combine fast edge delivery with strict Content Security Policies (CSP), dependency integrity, and zero exposed client secrets.",
-      "SecureNode builds digital products where speed, visual craft, and OWASP security controls reinforce each other.",
-    ],
-  },
-  {
-    id: "future-of-web",
-    category: "DIGITAL TRUST",
-    title: "The Future of Resilient Web Ecosystems",
-    image: "/images/hero-soc.jpg",
-    excerpt:
-      "Designing web applications that stay fast, accessible, and resilient under real-world load.",
+      "Security isn’t a cost center—clean audit attestation removes procurement friction and wins enterprise trust.",
     author: "Manav Singh",
-    date: "01 Nov, 2025",
+    date: "15 May, 2026",
     readTime: "4 min read",
+    keyTakeaways: [
+      "Enterprise procurement stalls for months when vendor security questionnaires fail.",
+      "An up-to-date VAPT certificate plus ISO 27001/SOC 2 roadmap builds instant credibility.",
+      "Shift-left security cuts emergency hotfix costs later in product growth.",
+    ],
     paragraphs: [
-      "Modern users expect sub-second interactions alongside airtight privacy. From HSTS and TLS 1.3 to automated edge rate-limiting, resilience begins at the architectural layer.",
+      "Enterprise buyers in banking, healthcare, and regulated commerce scrutinize vendor security posture before signing contracts. Passing their security review on the first pass—backed by an independent VAPT attestation letter and clear remediation history—shortens sales cycles dramatically.",
+      "Investing early in proactive security engineering turns compliance from a late-stage blocker into a measurable competitive advantage.",
     ],
   },
 ];

@@ -918,7 +918,7 @@ export function HomeExperience() {
           <div className="mt-8 flex justify-center">
             <MaterButton
               href="/blog"
-              label="All Insights"
+              label="All Blogs"
               variant="teal"
               cursorType="cursor-link"
             />

@@ -181,7 +181,7 @@ export function Footer() {
                 { label: "All Solutions", href: "/solutions" },
                 { label: "Managed SOC", href: "/solutions/managed-security-services" },
                 { label: "Zero-Trust Network", href: "/solutions/network-security-solutions" },
-                { label: "Blog & Insights", href: "/blog" },
+                { label: "Blog", href: "/blog" },
                 { label: "Careers", href: "/careers" },
                 { label: "Contact", href: "/contact" },
               ].map((link) => (
