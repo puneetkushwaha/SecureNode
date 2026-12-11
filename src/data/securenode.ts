@@ -23,6 +23,10 @@ export interface SolutionItem {
   image: string;
   shortDesc: string;
   description: string;
+  metrics: Array<{ value: string; label: string }>;
+  architecture: Array<{ step: string; title: string; detail: string }>;
+  deliverables: string[];
+  faqs: Array<{ q: string; a: string }>;
   challenges: string[];
   features: string[];
   benefits: string[];
@@ -507,6 +511,21 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Proactive 24/7 SOC monitoring, SIEM triage, and threat prevention.",
     description:
       "Our Managed Security Services provide 24/7 monitoring, rapid incident response, and dedicated SOC engineering without the cost of building an in-house operations center.",
+    metrics: [
+      { value: "87%", label: "Threat reduction" },
+      { value: "24/7", label: "SOC coverage" },
+      { value: "<15m", label: "Triage SLA" },
+    ],
+    architecture: [
+      { step: "01", title: "Telemetry & Log Onboarding", detail: "Aggregate firewall, cloud, identity, and EDR events into unified SIEM pipelines." },
+      { step: "02", title: "Custom Detection Engineering", detail: "Tune behavioral rules to catch credential stuffing, lateral movement, and anomalous API traffic." },
+      { step: "03", title: "Round-the-Clock Analyst Triage", detail: "Dedicated SOC analysts validate alerts and eliminate false-positive noise." },
+      { step: "04", title: "Automated Containment & Reporting", detail: "Execute playbooks to isolate endpoints and deliver monthly posture scorecards." },
+    ],
+    deliverables: ["24/7 SIEM & EDR Telemetry", "Runbook Escalation Matrix", "Monthly Threat Posture Report"],
+    faqs: [
+      { q: "Do we need to replace our existing security tools?", a: "No. We integrate directly with your cloud providers, firewalls, and endpoint agents." },
+    ],
     challenges: [
       "Continuous around-the-clock cyber threats",
       "Fragmented security visibility across tools",
@@ -525,6 +544,57 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Next-gen firewalls, IDS/IPS, segmentation, and Zero-Trust architecture.",
     description:
       "Next-generation firewalls, intrusion detection/prevention (IDS/IPS), and Zero-Trust network segmentation designed for modern hybrid teams.",
+    metrics: [
+      { value: "99.99%", label: "Network availability" },
+      { value: "0", label: "Implicit trust zones" },
+      { value: "<10ms", label: "Edge inspection overhead" },
+    ],
+    architecture: [
+      {
+        step: "01",
+        title: "Topology Audit & Traffic Mapping",
+        detail:
+          "Map east-west internal flows, VPN bottlenecks, exposed perimeter ports, and remote access paths across offices and cloud VPCs.",
+      },
+      {
+        step: "02",
+        title: "Micro-Segmentation & Zero-Trust Boundaries",
+        detail:
+          "Isolate critical databases, production clusters, and finance workloads behind identity-aware policy enforcement rather than flat subnets.",
+      },
+      {
+        step: "03",
+        title: "Next-Gen Firewall & IDS/IPS Hardening",
+        detail:
+          "Deploy deep-packet inspection, automated intrusion blocking, DNS filtering, and DDoS mitigation with clean rule hygiene.",
+      },
+      {
+        step: "04",
+        title: "Continuous Anomaly & Flow Telemetry",
+        detail:
+          "Monitor NetFlow, firewall logs, and lateral connection attempts in real time so rogue devices or tunnels are blocked immediately.",
+      },
+    ],
+    deliverables: [
+      "Zero-Trust Network Segmentation Blueprint",
+      "Hardened Firewall & IDS/IPS Rulebase Configuration",
+      "Encrypted Remote Access (ZTNA) Rollout Guide",
+      "Real-Time Network Anomaly & Uptime Telemetry",
+    ],
+    faqs: [
+      {
+        q: "Can you modernize our VPN and perimeter without breaking remote teams?",
+        a: "Yes. We phase in Zero-Trust Network Access (ZTNA) and micro-segmentation alongside existing VPNs so hybrid teams switch over with zero downtime.",
+      },
+      {
+        q: "How does micro-segmentation stop ransomware spread?",
+        a: "Even if a single workstation is compromised, strict east-west policies prevent lateral SMB/RDP movement to servers and backups.",
+      },
+      {
+        q: "Do you support hybrid office + AWS/Azure/GCP networks?",
+        a: "Yes. We unify firewall policies, site-to-site tunnels, and cloud VPC security groups under one consistent Zero-Trust architecture.",
+      },
+    ],
     challenges: [
       "Unauthorized lateral movement inside networks",
       "Exposed perimeter services",
@@ -543,6 +613,21 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Protect AWS, Azure, and GCP with IAM control, encryption, and automated auditing.",
     description:
       "End-to-end cloud security posture management across AWS, Azure, and GCP featuring strict IAM governance, encryption at rest/transit, and automated compliance auditing.",
+    metrics: [
+      { value: "90%", label: "Less config leakage" },
+      { value: "3", label: "Clouds unified" },
+      { value: "CSPM", label: "Automated checks" },
+    ],
+    architecture: [
+      { step: "01", title: "Multi-Cloud Posture Discovery", detail: "Scan AWS, Azure, and GCP accounts for exposed storage, ports, and stale keys." },
+      { step: "02", title: "Least-Privilege IAM Refactor", detail: "Eliminate wildcard admin permissions and enforce short-lived federated credentials." },
+      { step: "03", title: "Encryption & Secrets Hygiene", detail: "Enforce KMS encryption, private endpoints, and automated secrets rotation." },
+      { step: "04", title: "CI/CD Guardrails", detail: "Block insecure Terraform and Kubernetes manifests prior to deployment." },
+    ],
+    deliverables: ["Multi-Cloud Posture Scorecard", "IAM Policy Cleanup Pack", "IaC Security Guardrails"],
+    faqs: [
+      { q: "Does this work with Terraform and Kubernetes?", a: "Yes, we audit live cloud accounts as well as Terraform/Helm templates." },
+    ],
     challenges: [
       "Cloud storage & IAM misconfigurations",
       "Over-privileged service accounts",
@@ -561,6 +646,21 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "GDPR, HIPAA & ISO-aligned encryption, DLP monitoring, and access governance.",
     description:
       "Protect sensitive customer, financial, and healthcare records with enterprise encryption, Data Loss Prevention (DLP), and privacy-by-design controls.",
+    metrics: [
+      { value: "100%", label: "HIPAA / GDPR readiness" },
+      { value: "AES-256", label: "Encryption standard" },
+      { value: "0", label: "Unencrypted leaks" },
+    ],
+    architecture: [
+      { step: "01", title: "Data Discovery & Classification", detail: "Locate PII, PHI, and payment records across databases, buckets, and SaaS apps." },
+      { step: "02", title: "DLP Policy Enforcement", detail: "Prevent unauthorized downloads, clipboard exfiltration, and external sharing." },
+      { step: "03", title: "Key Management & Masking", detail: "Implement customer-managed encryption keys, tokenization, and field-level masking." },
+      { step: "04", title: "Privacy Audit Trail", detail: "Maintain immutable access logs aligned with GDPR, DPDP Act, and HIPAA." },
+    ],
+    deliverables: ["Data Flow & PII Inventory Map", "DLP & Encryption Control Suite", "Privacy Compliance Attestation"],
+    faqs: [
+      { q: "Does this align with India's DPDP Act and GDPR?", a: "Yes, our controls map cleanly to DPDP, GDPR, HIPAA, and ISO 27701." },
+    ],
     challenges: ["Sensitive data exfiltration risks", "Complex cross-border privacy mandates"],
     features: ["DLP Policy Enforcement", "Key Management & Encryption", "Granular Access Control"],
     benefits: ["Customer data integrity", "Regulatory readiness", "Zero unencrypted leaks"],
@@ -575,6 +675,21 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Shield devices, APIs, and web apps from malware, ransomware, and exploits.",
     description:
       "Protect every laptop, server, API, and web application against zero-day exploits, ransomware, and automated bot abuse.",
+    metrics: [
+      { value: "25k+", label: "Payloads blocked" },
+      { value: "EDR", label: "Real-time fleet shield" },
+      { value: "WAF", label: "API & app protection" },
+    ],
+    architecture: [
+      { step: "01", title: "Fleet & App Inventory", detail: "Enroll laptops, production servers, and public APIs into unified visibility." },
+      { step: "02", title: "EDR & Anti-Ransomware Rollout", detail: "Deploy behavioral process monitoring to stop unknown binaries and scripts." },
+      { step: "03", title: "WAF & API Rate Hardening", detail: "Protect web routes from bots, credential stuffing, and OWASP injection attempts." },
+      { step: "04", title: "Automated Patch Compliance", detail: "Track OS and dependency CVEs with zero-touch patch SLAs." },
+    ],
+    deliverables: ["EDR Fleet Policy Baseline", "WAF & API Protection Rules", "Vulnerability & Patch SLA Tracker"],
+    faqs: [
+      { q: "Does EDR slow down developer laptops?", a: "No, modern lightweight behavioral agents consume minimal CPU while blocking threats offline and online." },
+    ],
     challenges: ["Ransomware payloads", "Unpatched dependencies & endpoints", "API abuse"],
     features: ["Endpoint Detection & Response (EDR)", "Web & API App Shielding", "Automated Patching"],
     benefits: ["Zero ransomware impact", "Hardened production apps", "Continuous fleet hygiene"],
@@ -589,6 +704,21 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "MFA, SSO, PAM, and complete identity governance for frictionless zero-trust login.",
     description:
       "Unify authentication across employees and cloud apps with Multi-Factor Authentication (MFA), Single Sign-On (SSO), and Privileged Access Management (PAM).",
+    metrics: [
+      { value: "98%", label: "Fewer login breaches" },
+      { value: "SSO", label: "Unified access" },
+      { value: "JIT", label: "Zero standing admin" },
+    ],
+    architecture: [
+      { step: "01", title: "Identity Sprawl Audit", detail: "Identify shadow SaaS accounts, shared admin logins, and weak auth policies." },
+      { step: "02", title: "Enterprise SSO & Phishing-Resistant MFA", detail: "Enforce SAML/OIDC SSO with FIDO2/hardware keys across core tools." },
+      { step: "03", title: "Privileged Access (PAM)", detail: "Replace permanent root access with time-bound, audited elevation." },
+      { step: "04", title: "Automated Lifecycle Sync", detail: "Instant one-click provisioning and revocation tied to HR onboarding/offboarding." },
+    ],
+    deliverables: ["SSO & Adaptive MFA Architecture", "PAM Break-Glass Playbook", "Automated Joiner-Mover-Leaver Flows"],
+    faqs: [
+      { q: "Which identity providers do you support?", a: "Okta, Microsoft Entra ID, Google Workspace, Keycloak, and Clerk/Auth0." },
+    ],
     challenges: ["Credential stuffing & password reuse", "Unmonitored admin privileges"],
     features: ["Hardware & App MFA", "Enterprise SSO", "Just-in-Time Privileged Access"],
     benefits: ["98% fewer unauthorized access events", "Centralized offboarding", "Zero shared admin passwords"],
@@ -603,6 +733,21 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "AI-powered behavioral analytics for early detection and active threat hunting.",
     description:
       "Transform raw security logs into actionable defense using behavioral analytics, IOC feeds, and proactive threat hunting.",
+    metrics: [
+      { value: "93%", label: "Faster detection" },
+      { value: "IOC", label: "Live threat feeds" },
+      { value: "24/7", label: "Proactive hunting" },
+    ],
+    architecture: [
+      { step: "01", title: "Indicator & Dark-Web Ingestion", detail: "Correlate live IOC feeds, leaked credential alerts, and brand impersonation signals." },
+      { step: "02", title: "UEBA Behavioral Baselines", detail: "Detect impossible travel, unusual data egress, and privilege anomalies." },
+      { step: "03", title: "Hypothesis-Driven Hunting", detail: "Senior analysts proactively hunt stealthy persistence before alerts trigger." },
+      { step: "04", title: "Automated Rule Feedback", detail: "Convert confirmed threat patterns into permanent edge and SIEM blocks." },
+    ],
+    deliverables: ["Custom Threat Intel & IOC Feeds", "Behavioral Anomaly Dashboards", "Bi-Weekly Threat Hunt Briefings"],
+    faqs: [
+      { q: "How is threat intelligence different from standard antivirus?", a: "It tracks external attacker infrastructure, leaked credentials, and behavioral anomalies before malware ever lands." },
+    ],
     challenges: ["Stealthy persistent threats", "Delayed breach discovery"],
     features: ["Proactive Threat Hunting", "AI Behavioral Analytics", "Real-Time IOC Feeds"],
     benefits: ["93% faster anomaly detection", "Predictive defense posture"],
@@ -617,6 +762,21 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Automated GRC workflows, risk scoring, and audit-ready compliance reporting.",
     description:
       "Streamline Governance, Risk, and Compliance (GRC) with automated control checks, vendor risk scoring, and board-ready dashboards.",
+    metrics: [
+      { value: "60%", label: "Faster audit cycles" },
+      { value: "GRC", label: "Automated evidence" },
+      { value: "100%", label: "Control mapping" },
+    ],
+    architecture: [
+      { step: "01", title: "Framework Mapping", detail: "Cross-map controls once across ISO 27001, SOC 2, HIPAA, GDPR, and PCI DSS." },
+      { step: "02", title: "Automated Evidence Collection", detail: "Pull continuous posture checks from cloud, GitHub, and MDM systems." },
+      { step: "03", title: "Vendor & Risk Register", detail: "Score third-party SaaS vendors and track remediation SLAs centrally." },
+      { step: "04", title: "Board & Auditor Portals", detail: "Share live compliance readiness reports with enterprise buyers and auditors." },
+    ],
+    deliverables: ["Unified Multi-Framework Control Matrix", "Automated Evidence Pipeline", "Executive Risk & Vendor Register"],
+    faqs: [
+      { q: "Can we manage multiple frameworks without duplicating work?", a: "Yes. Control mapping lets one verified security control satisfy overlapping requirements across ISO, SOC 2, and GDPR." },
+    ],
     challenges: ["Manual spreadsheet audits", "Evolving global regulations"],
     features: ["Automated Audit Evidence", "Live Risk Scoring Dashboard", "Framework Mapping"],
     benefits: ["60% faster audit cycles", "Clear executive risk visibility"],
@@ -631,6 +791,21 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Resilient disaster recovery playbooks, immutable backups, and rapid failover.",
     description:
       "Prepare, test, and recover critical systems with immutable backups, automated Disaster Recovery (DR) drills, and tested IR playbooks.",
+    metrics: [
+      { value: "<4h", label: "Recovery target (RTO)" },
+      { value: "3-2-1", label: "Immutable backup rule" },
+      { value: "100%", label: "Tested DR drills" },
+    ],
+    architecture: [
+      { step: "01", title: "Business Impact Analysis", detail: "Define RTO and RPO targets for core databases, apps, and identity systems." },
+      { step: "02", title: "Immutable Backup Architecture", detail: "Configure air-gapped, tamper-proof backups immune to ransomware encryption." },
+      { step: "03", title: "Automated Failover & Playbooks", detail: "Build step-by-step recovery scripts and cross-region failover routes." },
+      { step: "04", title: "Live Tabletop & DR Drills", detail: "Test real restoration speed quarterly so teams execute cleanly under pressure." },
+    ],
+    deliverables: ["RTO/RPO Resilience Blueprint", "Immutable Backup Configuration", "Quarterly DR Drill Verification Report"],
+    faqs: [
+      { q: "Why aren't standard cloud snapshots enough?", a: "If attackers compromise cloud admin keys, standard snapshots can be deleted—immutable cross-account backups prevent tampering." },
+    ],
     challenges: ["Extended operational downtime", "Untested backup recovery"],
     features: ["Tested IR Playbooks", "DR Simulation Drills", "Immutable Recovery Architecture"],
     benefits: ["Sub-4-hour recovery targets", "Protected revenue continuity"],
@@ -645,6 +820,21 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Continuous phishing simulations and interactive cyber hygiene programs.",
     description:
       "Turn employees into an active line of defense with gamified simulations, micro-learning modules, and executive cyber briefings.",
+    metrics: [
+      { value: "85%", label: "Fewer phishing clicks" },
+      { value: "4x", label: "Quarterly drill cadence" },
+      { value: "100%", label: "Audit-ready logs" },
+    ],
+    architecture: [
+      { step: "01", title: "Baseline Phishing Assessment", detail: "Launch safe, realistic email and SMS simulations to benchmark human risk." },
+      { step: "02", title: "Department Micro-Training", detail: "Deliver bite-sized interactive lessons tailored to finance, HR, and engineering." },
+      { step: "03", title: "Executive BEC Briefings", detail: "Coach leadership against deepfake voice, invoice fraud, and spear-phishing." },
+      { step: "04", title: "Continuous Scorecards", detail: "Track improvement over time and export compliance training certificates." },
+    ],
+    deliverables: ["Quarterly Phishing Risk Benchmarks", "Role-Specific Training Modules", "Compliance Completion Records"],
+    faqs: [
+      { q: "How much time does training take per employee?", a: "Modules are designed as concise 10-minute interactive sprints to maximize retention without disrupting workdays." },
+    ],
     challenges: ["Phishing & BEC attacks targeting staff"],
     features: ["Phishing Simulations", "Interactive Security Quizzes", "Risk Reporting"],
     benefits: ["85% fewer risky clicks", "Measurable human-risk reduction"],
