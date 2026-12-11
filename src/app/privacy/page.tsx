@@ -2,7 +2,7 @@ import { SITE_META } from "@/data/securenode";
 
 export default function PrivacyPage() {
   return (
-    <div data-background="light" className="pt-16 pb-24">
+    <div data-background="light" className="pt-28 pb-24 lg:pt-32">
       <div className="container-narrow">
         <div className="rounded-[28px] border border-[#d9d3c6] bg-white p-8 sm:p-14">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#48798c]">

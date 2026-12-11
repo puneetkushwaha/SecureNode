@@ -48,7 +48,7 @@ export default function CareersPage() {
   };
 
   return (
-    <div data-background="light" className="pt-16 pb-24">
+    <div data-background="light" className="pt-28 pb-24 lg:pt-32">
       <div className="container-mater">
         <div className="max-w-3xl">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#48798c]">

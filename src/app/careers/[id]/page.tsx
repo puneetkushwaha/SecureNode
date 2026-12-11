@@ -18,7 +18,7 @@ export default async function CareerDetailPage({
   if (!role) notFound();
 
   return (
-    <div data-background="light" className="pt-14 pb-24">
+    <div data-background="light" className="pt-28 pb-24 lg:pt-32">
       <div className="container-narrow">
         <Link
           href="/careers"

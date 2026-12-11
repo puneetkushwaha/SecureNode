@@ -9,6 +9,12 @@ export async function POST(req: NextRequest) {
     const phone = String(body.phone ?? "").trim();
     const type = String(body.type ?? "contact").trim();
     const role = String(body.role ?? "").trim();
+    const company = String(body.company ?? "").trim();
+    const timeline = String(body.timeline ?? "").trim();
+    const scale = String(body.scale ?? "").trim();
+    const scopes = Array.isArray(body.scopes)
+      ? body.scopes.map((s: unknown) => String(s)).filter(Boolean)
+      : [];
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -34,7 +40,11 @@ export async function POST(req: NextRequest) {
       role: role || undefined,
       name,
       email,
+      company: company || undefined,
       phone: phone || undefined,
+      timeline: timeline || undefined,
+      scale: scale || undefined,
+      scopes: scopes.length ? scopes : undefined,
       receivedAt: new Date().toISOString(),
     });
 

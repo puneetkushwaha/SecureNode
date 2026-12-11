@@ -26,6 +26,9 @@ export function Header() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setHiddenOnScroll(false);
+    setScrolled(false);
+    lastScrollY.current = 0;
   }, [pathname]);
 
   // Mater-style auto-hide header on downward scroll, reveal on upward scroll
@@ -94,7 +97,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`site-header fixed top-0 left-0 z-50 w-full ${
+        className={`site-header fixed top-0 left-0 z-[250] w-full ${
           scrolled ? "header-scrolled backdrop-blur-md" : "header-top"
         } ${hiddenOnScroll ? "header-hidden" : ""}`}
       >
